@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-locale-chain"
+version = "1.0.0"
+description = "Configurable locale fallback chains for Django's i18n system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["django", "i18n", "locale", "fallback", "translation"]
+authors = [
+    { name = "i18nagent.ai", email = "hello@i18nagent.ai" },
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Internationalization",
+    "Topic :: Software Development :: Localization",
+]
+dependencies = ["Django>=4.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "pytest-django>=4.5"]
+
+[project.urls]
+Homepage = "https://github.com/i18n-agent/django-locale-chain"
+Repository = "https://github.com/i18n-agent/django-locale-chain"
+Documentation = "https://github.com/i18n-agent/django-locale-chain#readme"
+Changelog = "https://github.com/i18n-agent/django-locale-chain/blob/main/CHANGELOG.md"
+Issues = "https://github.com/i18n-agent/django-locale-chain/issues"
+
+[tool.setuptools.packages.find]
+include = ["locale_chain*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
