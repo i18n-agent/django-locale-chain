@@ -12,16 +12,16 @@ Example ``MIDDLEWARE`` in ``settings.py``::
     MIDDLEWARE = [
         ...
         "django.middleware.locale.LocaleMiddleware",
-        "locale_chain.middleware.LocaleChainMiddleware",
+        "django_locale_chain.middleware.LocaleChainMiddleware",
         ...
     ]
 
 The middleware reads its configuration from two sources (in priority order):
 
-1. The result of a prior :func:`locale_chain.configure` call.
+1. The result of a prior :func:`django_locale_chain.configure` call.
 2. The ``LOCALE_FALLBACK_CHAINS`` Django setting (a ``dict[str, list[str]]``).
 
-If neither is configured the canonical :data:`~locale_chain.fallback_map.DEFAULT_FALLBACKS`
+If neither is configured the canonical :data:`~django_locale_chain.fallback_map.DEFAULT_FALLBACKS`
 are applied automatically (zero-config mode).
 """
 
@@ -53,7 +53,7 @@ def _get_fallbacks() -> dict[str, list[str]]:
     if _resolved_fallbacks is not None:
         return _resolved_fallbacks
 
-    # Check if locale_chain.configure() has been called — it stores the
+    # Check if django_locale_chain.configure() has been called — it stores the
     # resolved map on the package module.
     from . import _active_fallbacks
 
@@ -83,8 +83,8 @@ def _get_fallbacks() -> dict[str, list[str]]:
 def invalidate_cache() -> None:
     """Force the middleware to re-resolve the fallback map on the next request.
 
-    Called internally by :func:`locale_chain.configure` and
-    :func:`locale_chain.reset`.
+    Called internally by :func:`django_locale_chain.configure` and
+    :func:`django_locale_chain.reset`.
     """
     global _resolved_fallbacks  # noqa: PLW0603
     _resolved_fallbacks = None

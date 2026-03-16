@@ -9,7 +9,7 @@ an ordered chain of intermediate locales is consulted first — using
 Python's native :meth:`gettext.GNUTranslations.add_fallback` mechanism.
 
 Usage is handled automatically by the middleware or by calling
-:func:`locale_chain.configure`; direct use of this module is only
+:func:`django_locale_chain.configure`; direct use of this module is only
 necessary for advanced customisation.
 """
 

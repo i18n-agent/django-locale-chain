@@ -9,10 +9,10 @@ from django.http import HttpRequest, HttpResponse
 from django.test import RequestFactory
 from django.utils import translation
 
-import locale_chain
-from locale_chain import configure, reset
-from locale_chain.fallback_map import DEFAULT_FALLBACKS
-from locale_chain.middleware import (
+import django_locale_chain
+from django_locale_chain import configure, reset
+from django_locale_chain.fallback_map import DEFAULT_FALLBACKS
+from django_locale_chain.middleware import (
     LocaleChainMiddleware,
     _get_fallbacks,
     invalidate_cache,
@@ -26,7 +26,7 @@ from locale_chain.middleware import (
 
 @pytest.fixture(autouse=True)
 def _clean_state():
-    """Reset locale_chain state before and after every test."""
+    """Reset django_locale_chain state before and after every test."""
     reset()
     invalidate_cache()
     yield
@@ -106,7 +106,7 @@ class TestMiddlewareCall:
         translation.activate("pt-br")
 
         with patch(
-            "locale_chain.middleware.install_fallback_chain"
+            "django_locale_chain.middleware.install_fallback_chain"
         ) as mock_install:
             mw(request)
             # The middleware should call install_fallback_chain for pt-BR
@@ -189,13 +189,13 @@ class TestInvalidateCache:
         # Invalidate
         invalidate_cache()
         # The module-level _resolved_fallbacks should be None
-        from locale_chain import middleware
+        from django_locale_chain import middleware
         assert middleware._resolved_fallbacks is None
 
     def test_invalidate_is_idempotent(self):
         invalidate_cache()
         invalidate_cache()
-        from locale_chain import middleware
+        from django_locale_chain import middleware
         assert middleware._resolved_fallbacks is None
 
 
@@ -210,7 +210,7 @@ class TestApplyChain:
     def test_apply_chain_with_known_locale(self):
         configure()
         with patch(
-            "locale_chain.middleware.install_fallback_chain"
+            "django_locale_chain.middleware.install_fallback_chain"
         ) as mock_install:
             LocaleChainMiddleware._apply_chain("pt-br")
             if mock_install.called:
@@ -221,7 +221,7 @@ class TestApplyChain:
     def test_apply_chain_with_unknown_locale_does_not_install(self):
         configure()
         with patch(
-            "locale_chain.middleware.install_fallback_chain"
+            "django_locale_chain.middleware.install_fallback_chain"
         ) as mock_install:
             LocaleChainMiddleware._apply_chain("zz-UNKNOWN")
             mock_install.assert_not_called()
@@ -230,7 +230,7 @@ class TestApplyChain:
         """Django uses pt_BR internally; the middleware must normalise to pt-BR."""
         configure()
         with patch(
-            "locale_chain.middleware.install_fallback_chain"
+            "django_locale_chain.middleware.install_fallback_chain"
         ) as mock_install:
             LocaleChainMiddleware._apply_chain("pt_BR")
             if mock_install.called:
@@ -275,13 +275,13 @@ class TestConfigureResetIntegration:
         configure(overrides={"xx-YY": ["xx"]})
         reset()
         # After reset, _active_fallbacks should be None
-        assert locale_chain._active_fallbacks is None
+        assert django_locale_chain._active_fallbacks is None
 
     def test_reset_invalidates_cache(self):
         configure()
         _get_fallbacks()  # populate cache
         reset()
-        from locale_chain import middleware
+        from django_locale_chain import middleware
         assert middleware._resolved_fallbacks is None
 
     def test_reset_then_configure_gives_clean_defaults(self):
@@ -298,17 +298,17 @@ class TestConfigureResetIntegration:
 
 
 class TestModuleAPI:
-    """Test the public API of the locale_chain package."""
+    """Test the public API of the django_locale_chain package."""
 
     def test_version_is_string(self):
-        assert isinstance(locale_chain.__version__, str)
-        assert locale_chain.__version__ == "1.0.0"
+        assert isinstance(django_locale_chain.__version__, str)
+        assert django_locale_chain.__version__ == "1.0.0"
 
     def test_configure_is_callable(self):
-        assert callable(locale_chain.configure)
+        assert callable(django_locale_chain.configure)
 
     def test_reset_is_callable(self):
-        assert callable(locale_chain.reset)
+        assert callable(django_locale_chain.reset)
 
     def test_configure_returns_dict(self):
         result = configure()

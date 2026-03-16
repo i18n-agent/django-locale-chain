@@ -1,4 +1,4 @@
-"""Pytest configuration — minimal Django settings for locale_chain tests."""
+"""Pytest configuration — minimal Django settings for django_locale_chain tests."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def pytest_configure(config):
             ],
             MIDDLEWARE=[
                 "django.middleware.locale.LocaleMiddleware",
-                "locale_chain.middleware.LocaleChainMiddleware",
+                "django_locale_chain.middleware.LocaleChainMiddleware",
             ],
             LANGUAGE_CODE="en",
             LANGUAGES=[

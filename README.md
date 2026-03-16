@@ -42,7 +42,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
-    "locale_chain.middleware.LocaleChainMiddleware",  # <-- add this
+    "django_locale_chain.middleware.LocaleChainMiddleware",  # <-- add this
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -71,7 +71,7 @@ Your custom chains are merged with the defaults. Keys you specify replace the co
 
 ```python
 # In your AppConfig.ready() hook
-from locale_chain import configure
+from django_locale_chain import configure
 
 class MyAppConfig(AppConfig):
     name = "myapp"
@@ -101,7 +101,7 @@ LOCALE_FALLBACK_CHAINS = {
 ### Programmatic API
 
 ```python
-from locale_chain import configure, reset
+from django_locale_chain import configure, reset
 
 # Zero-config -- all 75 default chains
 configure()
@@ -143,7 +143,7 @@ Django middleware class. Place **after** `django.middleware.locale.LocaleMiddlew
 
 ### `DEFAULT_FALLBACKS`
 
-A `dict[str, list[str]]` containing all 75 built-in fallback chains. Importable from `locale_chain.fallback_map` for inspection or as a base for custom maps.
+A `dict[str, list[str]]` containing all 75 built-in fallback chains. Importable from `django_locale_chain.fallback_map` for inspection or as a base for custom maps.
 
 ### `merge_fallbacks(overrides=None, base=None, merge_defaults=True)`
 
@@ -297,6 +297,22 @@ Merge two fallback maps, returning a new dict. Entries in `overrides` replace sa
 | ms-MY | ms -> (LANGUAGE_CODE) |
 | ms-SG | ms -> (LANGUAGE_CODE) |
 | ms-BN | ms -> (LANGUAGE_CODE) |
+
+## Example
+
+A working Django project is included in the `example/` directory:
+
+```bash
+cd example && pip install -r requirements.txt && python manage.py runserver 8111
+```
+
+Then test the fallback chain with:
+
+```bash
+curl -H "Accept-Language: pt-BR" http://localhost:8111/
+```
+
+See `example/README.md` for full details.
 
 ## How It Works
 

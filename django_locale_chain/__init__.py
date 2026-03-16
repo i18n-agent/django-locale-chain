@@ -11,12 +11,12 @@ Quick start::
     MIDDLEWARE = [
         ...
         "django.middleware.locale.LocaleMiddleware",
-        "locale_chain.middleware.LocaleChainMiddleware",
+        "django_locale_chain.middleware.LocaleChainMiddleware",
         ...
     ]
 
     # Or configure programmatically (e.g. in AppConfig.ready()):
-    from locale_chain import configure
+    from django_locale_chain import configure
     configure()
 
 See :func:`configure` and :func:`reset` for the full API.

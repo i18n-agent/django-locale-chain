@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from locale_chain.translation_backend import (
+from django_locale_chain.translation_backend import (
     _get_terminal_fallback,
     _load_translation_catalog,
     _to_bcp47,

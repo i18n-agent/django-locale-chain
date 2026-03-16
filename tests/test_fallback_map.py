@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from locale_chain.fallback_map import DEFAULT_FALLBACKS, merge_fallbacks
+from django_locale_chain.fallback_map import DEFAULT_FALLBACKS, merge_fallbacks
 
 
 # ---------------------------------------------------------------------------

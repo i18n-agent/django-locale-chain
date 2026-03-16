@@ -43,7 +43,7 @@ Changelog = "https://github.com/i18n-agent/django-locale-chain/blob/main/CHANGEL
 Issues = "https://github.com/i18n-agent/django-locale-chain/issues"
 
 [tool.setuptools.packages.find]
-include = ["locale_chain*"]
+include = ["django_locale_chain*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
